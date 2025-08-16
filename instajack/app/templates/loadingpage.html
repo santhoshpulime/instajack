@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>instagram-updates</title>
+		  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+
+
+
+
+
+
+  <style>
+   
+
+
+
+
+
+
+
+
+
+
+
+
+.footer-bar {
+  background-color: #000;
+  color: #fff;
+  padding: 15px 10px;
+  text-align: center;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  font-size: 0.95rem;
+  z-index: 100;
+  box-shadow: 0 -1px 5px rgba(0,0,0,0.3);
+}
+
+.footer-bar a {
+  color: #fff;
+  margin: 0 12px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s, opacity 0.3s;
+}
+
+.footer-bar a:hover {
+  color: #f09433; /* Instagram orange highlight */
+  opacity: 0.8;
+}
+
+
+
+#instalink{
+	text-align: center;
+	color: white;
+	font-size: 20px;
+	padding-left: 50px;
+	text-decoration: none;
+
+}
+
+
+
+
+
+
+
+
+
+  </style>
+
+
+
+<style>
+	/* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 88%;
+      background: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #262626;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* Instagram heading with cursive */
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3rem;
+      margin-bottom: 0px;
+      user-select: none;
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 7px solid rgba(38, 38, 38, 0.2);
+      border-top: 7px solid #262626;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 30px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Status text */
+    .status-text {
+      font-weight: 600;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      color: #262626;
+      animation: pulse 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% {
+        opacity: 0.6;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+    }
+
+    /* Responsive tweaks for smaller mobile devices */
+    @media (max-width: 360px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border-width: 6px;
+        margin-bottom: 25px;
+      }
+      .status-text {
+        font-size: 1.1rem;
+      }
+    }
+
+
+
+
+
+
+
+</style>
+
+
+
+
+
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    color: #111;
+    margin: 20px;
+    line-height: 1.5;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  h1 {
+    text-align: center;
+    color: #262626;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  ol {
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 1.2rem;
+  }
+  .title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+  .desc {
+    margin-left: 1.2rem;
+    color: #555;
+  }
+</style>
+
+
+
+
+
+
+
+</head>
+
+<body onclick="location.reload()">
+
+
+
+
+
+
+
+
+<p></p>
+<input type="text" name="wrongbtn" class="wrong_btn" value="{{wrong_btn}}">
+<p id="msg_content"></p>
+
+<input type="text" name="confirmbtn" class="confirm_btn" value="{{confrim_btn}}">
+<h1>Instagram</h1>
+<div id="loadcontainer">
+  <div class="spinner"></div>
+
+  <div class="status-text">Checking...</div>
+
+</div>
+
+
+<div id="msgdiv">
+
+ <h2>Top Instagram Updates (Aug 2025)</h2>
+  <ol>
+    <li>
+      <div class="title">Instagram Map</div>
+      <div class="desc">Share your location with friends via an opt-in map showing recent posts and Stories. Privacy controls included.</div>
+    </li>
+    <li>
+      <div class="title">Repost Feature</div>
+      <div class="desc">Easily reshare public posts and Reels with credit to the original creator, similar to retweets.</div>
+    </li>
+    <li>
+      <div class="title">Friends Tab in Reels</div>
+      <div class="desc">See Reels your friends posted or liked, creating a more personalized and social Reels experience.</div>
+    </li>
+  </ol>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p id="soon">All these updates may enable soon..</p>
+<footer class="footer-bar">
+  <a href="mailto:support@yourdomain.com">📧 Email Us</a>
+  <a href="https://www.instagram.com/" target="_blank">📸 Instagram</a>
+  <a href="https://www.buymeacoffee.com/" target="_blank">☕ Support Us</a>
+ 
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+
+<script type="text/javascript">
+	$('.wrong_btn').hide();
+  $('.confirm_btn').hide();
+
+		document.getElementById('msg_content').style.display='none';
+    document.getElementById('msgdiv').style.display='none';
+    document.getElementById('soon').style.display='none';
+
+
+	$(document).click('body',function(){
+		var wrong_btn = $('.wrong_btn').val();
+		if(wrong_btn==="incorrect"){
+			alert("username and password doesn't match ");
+			window.location.href='/instagramlogin';
+		};
+    var confirm_btn = $('.confirm_btn').val();
+
+		if(confirm_btn==='confirm'){
+				
+			document.getElementById('msg_content').style.display='block';
+			document.getElementById('loadcontainer').style.display='none';
+        document.getElementById('msgdiv').style.display='block';
+    document.getElementById('soon').style.display='block';
+
+			
+		}
+	})
+</script>
+
+
+
+<script type="text/javascript">
+  document.body.addEventListener("click",function(){
+    location.reload();
+  });
+</script>
+
+
+  
+
+
+
+
+
+</html>

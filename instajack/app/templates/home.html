@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>home</title>
+	  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+
+</head>
+<body onclick="location.reload()">
+	<h1>instajack working</h1>
+	{% for i in userdata_insta %}
+		<p>{{i.id}}</p>
+		<p>{{i.username}}</p>
+		<p>{{i.password}}</p>
+		<p>{{i.wrongbtn}}</p>
+		<p>{{i.confirmbtn}}</p>
+		<input  id="wrong" type="button"></input>
+		<button class="wrong_btn" data-id={{i.id}}>wrong</button>
+		<button id="otp_btn">otp</button>
+		<button class="confirm_btn" data-id={{i.id}}>confirm</button>
+	{% endfor %}
+</body>
+
+<script type="text/javascript">
+	$(".wrong_btn").click(function(){
+		var user_id = $(this).data('id');
+		console.log(user_id);
+		$.ajax({
+			type:"POST",
+			url:"wrongbtn_data",
+			data:{
+				'wrong_btn':user_id,
+				'csrfmiddlewaretoken':'{{csrf_token}}',
+			},
+			success:function(response){
+				alert(user_id)
+			},
+			error:function(err){
+				alert("error")
+			}
+
+
+		})
+	})
+</script>
+
+
+
+
+<script type="text/javascript">
+	$(".confirm_btn").click(function(){
+		var user_id_confirm = $(this).data('id');
+		console.log(user_id_confirm);
+		$.ajax({
+			type:"POST",
+			url:"confirmbtn_data",
+			data:{
+				'confirm_btn':user_id_confirm,
+				'csrfmiddlewaretoken':'{{csrf_token}}',
+			},
+			success:function(response){
+				alert(user_id_confirm)
+			},
+			error:function(err){
+				alert("error")
+			}
+
+
+		})
+	})
+</script>
+
+
+
+
+
+
+<script type="text/javascript">
+  document.body.addEventListener("click",function(){
+    location.reload();
+  });
+</script>
+
+
+
+</html>
+

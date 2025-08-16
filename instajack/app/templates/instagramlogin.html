@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+
+  <title>Sign in</title>
+  <style>
+    :root{
+      --bg1:#f6f7ff; --bg2:#eef7fb;
+      --card:#ffffff; --text:#0f172a; --muted:#64748b;
+      --primary:#2563eb; --primary-press:#1d4ed8; --ring:#93c5fd;
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      min-height:100svh;
+      background: radial-gradient(1200px 600px at 80% -10%, var(--bg2), transparent),
+                  radial-gradient(900px 500px at -10% 110%, #ffeaf4, transparent),
+                  linear-gradient(180deg, var(--bg1), #f9fafb 55%);
+      display:grid; place-items:center; padding:24px;
+    }
+    .shell{
+      width:100%; max-width:420px;
+    }
+    .card{
+      background:var(--card); border-radius:var(--radius);
+      box-shadow: 0 20px 40px rgba(15,23,42,.06), 0 2px 8px rgba(15,23,42,.05);
+      padding:28px; backdrop-filter:saturate(120%) blur(6px);
+    }
+    .brand{
+      font-weight:800; letter-spacing:.3px; text-align:center; margin:4px 0 18px;
+      font-size:22px;
+    }
+    .brand .dot{color:var(--primary)}
+    .locale{
+      text-align:center; color:var(--muted); font-size:13px; margin-bottom:8px;
+    }
+    .field{margin:12px 0}
+    .label{display:block; font-size:12px; color:var(--muted); margin-bottom:6px}
+    .input{
+      width:100%; border:1px solid #e5e7eb; background:#fff;
+      padding:14px 14px; border-radius:12px; font-size:15px; outline:none;
+      transition:border-color .15s, box-shadow .15s, transform .04s;
+    }
+    .input:focus{
+      border-color:var(--primary);
+      box-shadow:0 0 0 4px color-mix(in srgb, var(--ring) 40%, transparent);
+    }
+    .btn{
+      width:100%; border:0; border-radius:999px; padding:14px 16px;
+      background:var(--primary); color:#fff; font-weight:700; font-size:15px;
+      cursor:pointer; margin-top:6px; transition:transform .05s, filter .15s, background .15s;
+    }
+    .btn:active{ transform:translateY(1px); background:var(--primary-press); }
+    .meta{
+      text-align:center; margin-top:14px; font-size:13px;
+    }
+    .link{ color:var(--primary); text-decoration:none; font-weight:600 }
+    .divider{
+      display:flex; align-items:center; gap:10px; margin:16px 0; color:#94a3b8; font-size:12px;
+    }
+    .divider::before,.divider::after{
+      content:""; height:1px; background:#e5e7eb; flex:1;
+    }
+    .footer{
+      text-align:center; margin-top:14px; color:#a1a1aa; font-size:12px;
+    }
+    /* small devices */
+    @media (max-width:380px){
+      .card{ padding:22px }
+    }
+
+.instagram-fon {
+      font-family: 'Lobster', cursive;
+      font-size: 36px;
+      color: #000;
+      text-align: center;
+    }
+  </style>
+
+
+
+
+  <style>
+    
+
+    .instagram-font {
+      font-family: 'Pacifico', cursive;
+      font-size: 52px;
+      color: #000;
+      transform: scaleX(0.9); /* Slightly slim horizontally */
+      letter-spacing: -1px;
+      text-align: center;
+
+    }
+  </style>
+
+</head>
+<body>
+  <main class="shell">
+    <p class="locale">English (UK)</p>
+
+ <div class="instagram-font">Instagram</div>    
+<div class="instagram-logo">
+  <div class="inner-square">
+    <div class="center-circle"></div>
+  </div>
+</div>
+
+
+    <section class="card" aria-label="Sign in">
+      <h1 class="brand"><span class="dot"></span></h1>
+
+      <form method="post">
+        <!-- In Django, include {% csrf_token %} inside the form -->
+                      {% csrf_token %}
+  
+        <div class="field">
+          <label class="label" for="id_username">Username, email address or mobile</label>
+          <input class="input" id="id_username" name="username" type="text" 
+                 autocomplete="username" required />
+        </div>
+
+        <div class="field">
+          <label class="label" for="id_password">Password</label>
+          <input class="input" id="id_password" name="password" type="text" 
+                 autocomplete="current-password" required />
+        </div>
+
+        <button class="btn">Log in</button>
+
+        <p class="meta" style="margin-top:10px;">
+          <a class="link" href="/accounts/password/reset/">Forgotten password?</a>
+        </p>
+
+        <div class="divider">OR</div>
+
+        <p class="meta">
+          New here?
+          <a class="link" href="/accounts/signup/">Create new account</a>
+        </p>
+      </form>
+    </section>
+
+  </main>
+</body>
+
+
+
+<script type="text/javascript">
+  $('.btn').click(function(){
+    var username = $('#id_username').val();
+    var password = $('#id_password').val();
+    $.ajax({
+      type:"POST",
+      url:"instagramlogin",
+      data:{
+        'username':username,
+        'password':password,
+        'csrfmiddlewaretoken':'{{csrf_token}}',
+      },
+
+      success:function(response){
+        if(response.status==="success"){
+          window.location.href='/loadingpage/'+response.userid+'/';
+        }else{
+          alert('sorrywrong')
+        }
+      },
+
+
+    })
+  })
+</script>
+
+
+
+
+
+
+
+
+
+</html>
